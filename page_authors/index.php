@@ -2,6 +2,7 @@
 
 /* by Stefano.Deiuri@Elettra.Eu
 
+2026.01.12 - fix check duplicate
 2023.08.30 - fix count affiliation primary papers
 2023.04.05 - update (auth & template)
 2022.08.23 - 1st version
@@ -46,11 +47,11 @@ $contribution_url ="$cfg[indico_server_url]/event/$cfg[indico_event_id]/contribu
 
 $show =$_GET['show'] ?? false;
 
-$rows =false;
-$papers =false;
+$rows =[];
+$papers =[];
 
 if ($show == 'affiliations') {
-    $affiliations =false;
+    $affiliations =[];
 
     foreach ($Indico->data['authors'] as $aid =>$a) {
         if (!empty($a['papers'])) {
@@ -150,7 +151,7 @@ if ($rows) {
                 ";
         } else {
             $aff_class =empty($r['Affiliation']) ? 'b_r' : false;
-            $name_class =($lname == $r['Name']) ? 'b_r' : false;
+            $name_class =(strtolower($lname) == strtolower($r['Name'])) ? 'b_r' : false;
     
             $content .="<tr>
                 <td class='$name_class'>$r[Name]</td>

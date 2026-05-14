@@ -26,7 +26,7 @@ define( 'DAYS', 86400 );
 $cfg =config( 'page_dashboard' );
 $cfg['verbose'] =0;
 
-//print_r( $cfg );
+// print_r( $cfg );
 
 $dates =$cfg['dates'];
 
@@ -70,7 +70,7 @@ $registrants_extra_part.='</div>';
 $ratios_charts='<div class="row">';
 foreach ($ratio_groups as $group){
     $id ='by_days_to_deadline';
-    $chart_base_id ="${group}_${id}";
+    $chart_base_id =$group ."_" .$id;
     //var_dump($charts[$chart_base_id]['series'][$cfg['conf_name']]);
     foreach ($old_confs as $cname =>$cdata) {
         $chart_id="ratio_".$chart_base_id."_".$cname;
@@ -197,7 +197,7 @@ $T->set([
     'logo' =>$cfg['logo'],
     'conf_name' =>$cfg['conf_name'],
     'user' =>__h( 'small', $user['email'] ),
-    'path' =>'./',
+    'path' =>'../',
     'scripts' =>false,
     'js' =>false,
     'main' =>$main
@@ -227,7 +227,7 @@ $Indico->data['papers']['by_hours_to_deadline'] =$Indico->data['stats']['papers_
 
 $group ='papers';
 $id ='by_dates';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>ucwords($group) .' by day',
     'type' =>'bar',
@@ -239,7 +239,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
     [ 'by_dates_show_zero' =>true, 'x_type' =>'date', 'x_upper_limit' =>strtotime($dates['papers_submission']['deadline']) +10*86400 ] );
     
 $id ='by_days_to_deadline';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>ucwords($group) .' progress',
     'type' =>'scatter',
@@ -260,7 +260,7 @@ foreach ($old_confs as $cname =>$cdata) {
 
 
 $id ='by_hours_to_deadline';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>ucwords($group) .' progress',
     'type' =>'scatter',
@@ -292,7 +292,7 @@ foreach ($Indico->data['registrants']['stats']['paid'] as $name => $value) {
 $group ='paid_status';
 if (!empty($Indico->data[$group])) {
     $id ='is_paid';
-    $chart_id ="${group}_${id}";
+    $chart_id =$group ."_" .$id;
     $charts[$chart_id] =[
         'title' =>'Is paid?',
         'type' =>'bar',
@@ -303,7 +303,7 @@ if (!empty($Indico->data[$group])) {
     $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_name'],  $Indico->data[$group][$id]);
         
     $id ='paid';
-    $chart_id ="${group}_${id}";
+    $chart_id =$group ."_" .$id;
     $charts[$chart_id] =[
         'title' =>' Amount paid',
         'type' =>'bar',
@@ -325,7 +325,7 @@ if (!empty($Indico->data[$group])) {
 $group ='payments';
 if (!empty($Indico->data[$group])) {
     $id ='by_dates';
-    $chart_id ="${group}_${id}";
+    $chart_id =$group ."_" .$id;
     $charts[$chart_id] =[
         'title' =>ucwords($group) .' by day',
         'type' =>'bar',
@@ -336,7 +336,7 @@ if (!empty($Indico->data[$group])) {
     $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_name'], $payments[$id]['count'], [ 'by_dates_show_zero' =>true, 'x_type' =>'date' ] );
         
     $id ='by_days_to_deadline';
-    $chart_id ="${group}_${id}";
+    $chart_id =$group ."_" .$id;
     $charts[$chart_id] =[
         'title' =>ucwords($group) .' progress',
         'type' =>'scatter',
@@ -355,7 +355,7 @@ if (!empty($Indico->data[$group])) {
 // ABSTRACTS -------------------------------------------------------------------
 $group ='abstracts_submission';
 $id ='by_dates';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Abstracts by day',
     'type' =>'bar',
@@ -367,7 +367,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
     [ 'by_dates_show_zero' =>true, 'x_type' =>'date', 'x_upper_limit' =>strtotime($dates['abstracts_submission']['deadline']) +10*86400 ] );
 
 $id ='by_days_to_deadline';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Abstracts progress',
     'type' =>'scatter',
@@ -390,7 +390,7 @@ foreach ($old_confs as $cname =>$cdata) {
 
 $group ='abstracts_submission';
 $id ='mc';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Abstracts by MC',
     'type' =>'bar',
@@ -402,7 +402,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
 
 $group ='abstracts_submission';
 $id ='track';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Abstracts by track',
     'type' =>'bar',
@@ -414,7 +414,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
 
 $group ='abstracts_submission';
 $id ='submitter_country';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>"Abstracts by submitter country",
     'type' =>'bar',
@@ -426,7 +426,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
 
 $group ='abstracts_submission';
 $id ='submitter_region';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>"Abstracts by submitter region",
     'type' =>'bar',
@@ -440,7 +440,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
 // REGISTRANTS -------------------------------------------------------------------
 $group ='registrants';
 $id ='by_dates';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Registrants by day',
     'type' =>'bar',
@@ -452,7 +452,7 @@ $charts[$chart_id]['series'][$cfg['conf_name']] =get_chart_serie( $cfg['conf_nam
 
 
 $id ='by_days_to_deadline';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Registrants progress',
     'type' =>'scatter',
@@ -473,7 +473,7 @@ foreach ($old_confs as $cname =>$cdata) {
 
 //Gender -------------------------------------------------------------------
 $id ='gender';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Gender',
     'type' =>'bar',
@@ -489,7 +489,7 @@ $gender_values =json_encode( $Indico->data[$group]['stats'][$id] );
 $id ='tag_status';
 
 if (!empty($Indico->data[$group]['stats'][$id])) {
-    $chart_id ="${group}_${id}";
+    $chart_id =$group ."_" .$id;
     $charts[$chart_id] =[
         'title' =>'Delegate status',
         'type' =>'bar',
@@ -507,7 +507,7 @@ if (!empty($Indico->data[$group]['stats'][$id])) {
 
 // COUNTRIES -------------------------------------------------------------------
 $id ='country';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Affiliations by country',
     'type' =>'bar',
@@ -523,7 +523,7 @@ $Indico->data[$group]['stats'][$id]['United States of America'] =$Indico->data[$
 $country_values =json_encode( $Indico->data[$group]['stats'][$id] );
 
 $id ='region';
-$chart_id ="${group}_${id}";
+$chart_id =$group ."_" .$id;
 $charts[$chart_id] =[
     'title' =>'Affiliations by region',
     'type' =>'bar',
@@ -554,7 +554,7 @@ foreach ($cws_config['indico_stats_importer']['registrants_extra'] as $statitem)
 $ratios=[];
 foreach ($ratio_groups as $group){
     $id ='by_days_to_deadline';
-    $chart_base_id ="${group}_${id}";
+    $chart_base_id =$group ."_" .$id;
     //var_dump($charts[$chart_base_id]['series'][$cfg['conf_name']]);
     foreach ($old_confs as $cname =>$cdata) {
         $chart_id="ratio_".$chart_base_id."_".$cname;
@@ -676,7 +676,7 @@ const chart = new Chart(document.getElementById(\"registrants_country_code\").ge
 
 
 foreach([ 'papers', 'payments', 'country', 'registrants' , 'gender' , 'tag_status' , 'abstracts_submission'  ] as $k) {
-    if (!$vars[$k.'_n']) {
+    if (empty($vars[$k.'_n'])) {
         $vars['js'] .="$('#$k').hide();\n";
         $vars['js'] .="$('#grp_$k').hide();\n";
     }

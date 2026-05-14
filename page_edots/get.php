@@ -13,7 +13,7 @@ error_reporting(E_ERROR);
 require( '../config.php' );
 require_lib( 'jict', '1.0' );
 
-define( 'CFG_VERSION', 3 );
+define( 'CFG_VERSION', 4 );
 
 class DOTTING_BOARD extends JICT_OBJ {
     var $ret;
@@ -49,7 +49,7 @@ class DOTTING_BOARD extends JICT_OBJ {
             $qrcode_img =false;
         }
         
-        $legend =false;
+        $legend =[];
         foreach ($this->cfg['labels'] as $name =>$desc) {
             $legend[$name] =$desc;
         }	
@@ -104,7 +104,7 @@ class DOTTING_BOARD extends JICT_OBJ {
             'qrcode_cells' =>$qrcode_img ? $this->cfg['qrcode_cells'] : 0,
             'dots' =>$n_dots,
             'pages' =>ceil( $n_dots /($cols * $rows)),
-            '_cfg' =>me() ? $this->cfg : false
+            // '_cfg' =>me() ? $this->cfg : false
             ];	
     }
 
@@ -146,19 +146,19 @@ class DOTTING_BOARD extends JICT_OBJ {
         
         ksort( $this->ret['edots'] );
         
-        $this->ret['title'] =CONF_NAME .' ' .APP_NAME;
+        $this->ret['title'] =APP_NAME ." " .CONF_NAME;
         
         $this->ret['ts'] =time();
         
         if ($_GET['debug']) {
             echo "<pre>";
-            print_r( $this );
+            print_r( $this->ret );
             return;
         }
         
         gz_http_response( json_encode( $this->ret ) );
+        //echo json_encode( $this->ret );
     }
-
 }
 
 $db =new DOTTING_BOARD(config( 'page_edots', true ));

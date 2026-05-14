@@ -120,7 +120,7 @@ function load_data() {
 					console.dir( cfg );
 				}
 				
-				document.title =`${cfg.conf_name} ${cfg.title}`;
+				document.title =`${cfg.title} - ${cfg.conf_name}`;
 				$('#title').html( `<b>${cfg.conf_name}</b> ${cfg.title}` );
 
 				if (cfg.qrcode) $('#qrcode').html( `<img src='${cfg.qrcode}' />` );
@@ -205,7 +205,7 @@ function update_edots( obj ) {
 				
 			}
 		}
-		$('#edots').html( html );
+		$('#content').html( html );
 
 	
 		var ids =[];
@@ -227,7 +227,7 @@ function update_edots( obj ) {
 
 					skip =col == cfg.cols-1 && row >cfg.rows -cfg.qrcode_cells -1;
 
-					if (i <ids.length && !skip) html +=`<td class='b_${obj[id]}' id='${id}' width='${tdw}'>${id.substring(1)}</td>`;
+					if (i <ids.length && !skip) html +=`<td class='b_${obj[id]}' id='${id}' _width='${tdw}'>${id.substring(1)}</td>`;
 					else html +="<td class='empty'>&nbsp;</td>";
 				}
 				html +="</tr>";
@@ -242,7 +242,7 @@ function update_edots( obj ) {
 			html +=`<td class='b_${legend_item_name}'>${cfg.legend[legend_item_name]}</td>`;
 		}
 		html +="</tr></table>";
-		$('#legend').html( html );
+		$('#footer').html( html );
 	
 		if (cfg.pages > 1) {
 			$('#activepage').html( 1 ); 

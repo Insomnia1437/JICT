@@ -30,6 +30,8 @@ class PosterPolice extends JICT_OBJ {
  var $PP; // PosterPolicy
  var $PPS; // PosterPolicyStatus
  var $cfg;
+
+ var $day, $session, $poster;
  
  //-----------------------------------------------------------------------------
  function __construct( $_cfg =false, $_load =false ) {
@@ -419,7 +421,6 @@ class PosterPolice extends JICT_OBJ {
             echo "<div class='session' onClick='select_session(\"$code\")' style='$style'>" .(!empty($co['location']) ? $co['location'] : $co['title']) ." ($code)" 
                 .($percent >= 100 ? "<div class='syncbutton' onClick='session_sync(\"$code\"); event.stopPropagation();'>$sync_button</div>" : false) 
                 ."</div>\n";
-
 		}
 	}
  } 
@@ -590,7 +591,7 @@ class PosterPolice extends JICT_OBJ {
 			$have_pictures =sprintf( "<div class='bullet'>%s</div>", ($n > 1 ? $n : ""));
 		}
 
-		echo "<div class='poster${xclass}' onClick='select_poster(\"$code\")'>$code" 
+		echo "<div class='poster" .$xclass ."' onClick='select_poster(\"$code\")'>$code" 
             // .(!empty($posters_with_pictures[ $code ]) ? sprintf( "<div class='bullet'>%s</div>", $posters_with_pictures[ $code ]) : false)
 			.$have_pictures
             ."</div>\n";

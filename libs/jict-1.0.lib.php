@@ -485,7 +485,7 @@ function file_read( $_filename, $_verbose =false, $_verbose_message =false ) {
 //----------------------------------------------------------------------------
 function file_write_json( $_filename, &$_obj ) {
     if (empty($_obj)) {
-        echo "ERROR in file_write_json: empty obj ";
+        // echo "ERROR in file_write_json: empty obj ";
         return false;
 
     } else {
@@ -611,19 +611,24 @@ function _G( $_name, $_value =false, $_false_value =false ) {
 
 //-----------------------------------------------------------------------------
 function gz_http_response( $_text ) {
-    if (strpos( $_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip' ) !== false) {
-        ob_start("ob_gzhandler");
+    echo $_text;
+
+/*     if (strpos( $_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip' ) !== false) {
+        ob_start( "ob_gzhandler" );
+
     } else {
         ob_start();
     }
         
     echo $_text;
-    ob_flush();
+    ob_flush(); */
 }
 
 
 //-----------------------------------------------------------------------------
 class TMPL {
+    var $vars, $template_fname;
+
     function __construct( $_fname ) {
         global $cws_config;
 
@@ -882,7 +887,7 @@ class CACHEDATA {
 /*-----------------------------------------
 */
 class API_REQUEST {
-	var $api_url, $api_headers, $response_code, $result, $error, $cfg;
+	var $api_url, $api_headers, $api_request, $request_options, $response_code, $result, $error, $cfg;
 	
 	//-----------------------------------------------------------------------------
 	function __construct( $_url ) {

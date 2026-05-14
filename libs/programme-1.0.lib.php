@@ -390,7 +390,7 @@ DESCRIPTION:Session: $S[title]
 
 	if ($this->cfg['sessions'] == 'collapsed') return $this->multi_session( $ps, $html );
 	 
-	return (count($ps) == 1) ? $html["_${sid}"] : $this->multi_session( $ps, $html );
+	return (count($ps) == 1) ? $html["_".$sid] : $this->multi_session( $ps, $html );
  }
 
  //-----------------------------------------------------------------------------

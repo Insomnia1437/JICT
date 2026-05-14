@@ -798,6 +798,8 @@ class INDICO extends JICT_OBJ {
 
                     $registrants[$rid]['gender']=$gender_codes[array_keys($this->data[$data_extra_key]["registration_data"][0]["fields"][$gender_field]["data"])[0]];
                     array_push( $stats_fields, 'gender' );
+
+					$this->data[$data_extra_key] =false; // free memory
                 } // get extra info on registrant 
             }         
         }
@@ -1095,6 +1097,8 @@ class INDICO extends JICT_OBJ {
 							];
                     } 
 
+					// if (stripos( $s['title'], 'poster' ) !== false) $s['isPoster'] =true;
+
 					foreach ($s['entries'] as $c) {										
 						if (!empty($c['code'])) {
 							$pcode =$c['code'];
@@ -1272,6 +1276,8 @@ class INDICO extends JICT_OBJ {
 				if (isset($programme['rooms'][$room])) $programme['rooms'][$room] ++;
 				else $programme['rooms'][$room] =1;
 	
+
+
 				$programme['days'][$day][$session_key] =[
 					'id' =>$sb['id'],
 					'code' =>$sb['code'],
@@ -1316,7 +1322,7 @@ class INDICO extends JICT_OBJ {
 		$this->data['programme'] =$programme;
 		$this->data['editing_tags'] =$this->editing_tags;
 
-		ksort( $authors_db );
+		uksort( $authors_db, 'strcasecmp' );
 		$this->data['authors'] =$authors_db;
 
 		// print_r( $programme['rooms'] );
@@ -1383,7 +1389,8 @@ class INDICO extends JICT_OBJ {
 			else if (!empty($this->data[$_data_id])) $counter =sprintf( ' (%d)', count($this->data[$_data_id]) );
 		}
 
-		$this->verbose_status( !file_write_json( $fname, $this->data[$_data_id] ), "Unable to write file $fname", "OK" .$counter );
+		$this->verbose_status( !file_write_json( $fname, $this->data[$_data_id] ), false, "OK" .$counter );
+		// $this->verbose_status( !file_write_json( $fname, $this->data[$_data_id] ), "Unable to write file $fname", "OK" .$counter );
 	}
 
 
