@@ -228,7 +228,7 @@ foreach ($Indico->data['programme']['days'][$conf_day] as $sid =>$s) {
                 'Room' =>$room,
                 'Time' =>empty($status[$pcode]) && !empty($status_slide[$pcode]) ? sprintf( "<a href='%s?pid=%d&download=%s'>%s</a>", $_SERVER['PHP_SELF'], $p['id'], $fname, $p['time_from'] ) : $p['time_from'],
                 'Code' =>$pcode,
-                'Type' =>$s['type'],
+                'Type' =>$p['type'],
                 'Title' =>$p['title'],
                 'Presenter' =>$p['presenter'],
                 'Publish' =>"",

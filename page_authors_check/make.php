@@ -3,6 +3,7 @@
 
 /* by Stefano.Deiuri@Elettra.Eu
 
+2026.05.14 - update filter
 2025.05.29 - extracting pdf_authors
 2022.09.15 - fix pdf download
 2022.08.26 - fix extracting pdf_title
@@ -85,7 +86,18 @@ $now =time();
 $Indico->verbose( "\nProcess PDF:", 1, false );
 
 foreach ($Indico->data['papers'] as $pcode =>$p) {
-    if ($p['status'] == 'g') {	
+    $paper_ready_for_authors_check =false;
+    if (empty($p['hide'])) {
+        if (is_array($cfg['filter']['value'])) {
+            if (in_array( $p[$cfg['filter']['key']], $cfg['filter']['value'] )) $paper_ready_for_authors_check =true;
+
+        } else {
+            if ($p[$cfg['filter']['key']] == $cfg['filter']['value']) $paper_ready_for_authors_check =true;
+        }
+    }
+
+    if ($paper_ready_for_authors_check) {	
+    // if ($p['status'] == 'g') {	
         $n ++;
         
         $pdf_fname ="$cfg[out_path]/$pcode.pdf";
@@ -109,7 +121,7 @@ foreach ($Indico->data['papers'] as $pcode =>$p) {
             $pdf_title =false;
             $pdf_authors =false;
             $title_block =true;
-            $head =false;
+            $head =[];
             
             foreach (explode( "\n", file_read( "$cfg[out_path]/$pcode.txt" ) ) as $line_nt) {
 //					$line =trim($line_nt);
@@ -153,9 +165,13 @@ foreach ($Indico->data['papers'] as $pcode =>$p) {
                     if (strpos( $x, '.' )) {
                         $sa =preg_replace( '/[^\p{L}\.\s]/u', '', trim($x));
 
-                        $pdf_authors_list[] =$sa;
-
-                        $pdf_authors_list[] =strtolower(trim(end(explode( '.', $sa ))));
+                        if (!empty( $sa )) {
+                            $pdf_authors_list[] =$sa;
+    
+                            $sa_exp =explode( '.', $sa );
+                            $last_name =end( $sa_exp );
+                            if (!empty($sa_exp)) $pdf_authors_list[] =strtolower(trim( $last_name ));
+                        }
                     }
                 }
             }

@@ -2,6 +2,7 @@
 
 /* Initial version by Stefano.Deiuri@Elettra.Eu
 
+2026.05.14 - update when pdf is downloaded (use authors check filter)
 2025.11.20 - nicolas.delerue@ijclab.in2p3.fr: improve statistics
 2025.11.10 - nicolas.delerue@ijclab.in2p3.fr: fix problem related to $_server [PWD] being empty
 2025.06.05 - fix statistics
@@ -457,7 +458,7 @@ class INDICO extends JICT_OBJ {
 			ksort( $this->data['stats']['papers_submission']['by_dates_and_hours'] );
 		}
 
-		$ts_deadline =strtotime($cws_config['global']['dates']['papers_submission']['deadline']);
+		$ts_deadline =strtotime(substr( $cws_config['global']['dates']['papers_submission']['deadline'], 0, 10 ));
 		
 		if (!empty($this->data['stats']['papers_submission']['by_dates'])) {
 			foreach ($this->data['stats']['papers_submission']['by_dates'] as $date =>$x) {
@@ -666,7 +667,7 @@ class INDICO extends JICT_OBJ {
                     'surname' =>$p['surname'],
                     'name' =>$p['firstName'],
                     'email' =>$p['email'],
-                    'inst' =>$p['affiliation'],
+                    'inst' =>$p['affiliation'] ?? "",
                     'nation' =>$p['country'],
                     'country' =>$p['country'],
                     'country_code' =>$p['country_code'],
@@ -679,7 +680,7 @@ class INDICO extends JICT_OBJ {
 					];
     
 					if ($registrants[$rid]['region'] == "Unknown"){
-						print( "registrant $rid: country unknown" );
+						print( "registrant $rid: country unknown\n" );
 					}
 
 /* Stefano: duplicate code, is the same of previous if
@@ -784,10 +785,10 @@ class INDICO extends JICT_OBJ {
                     array_push( $stats_fields, 'is_paid' );
 
                     //gender
-                    if ($gender_field==-1){
+                    if ($gender_field == -1){
                         for ($iloop=0;$iloop<count($this->data[$data_extra_key]["registration_data"][0]["fields"]);$iloop++){
-                            if (strtolower($this->data[$data_extra_key]["registration_data"][0]["fields"][$iloop]["title"])=="gender"){
-                                $gender_field=$iloop;
+                            if (strtolower($this->data[$data_extra_key]["registration_data"][0]["fields"][$iloop]["title"]) == "gender"){
+                                $gender_field =$iloop;
                             }
                         }
                         //populating gender_codes
@@ -796,8 +797,16 @@ class INDICO extends JICT_OBJ {
                         }
                     }
 
-                    $registrants[$rid]['gender']=$gender_codes[array_keys($this->data[$data_extra_key]["registration_data"][0]["fields"][$gender_field]["data"])[0]];
-                    array_push( $stats_fields, 'gender' );
+					if (!empty($this->data[$data_extra_key]["registration_data"][0]["fields"][$gender_field]["data"])) {
+						$user_genders =array_keys($this->data[$data_extra_key]["registration_data"][0]["fields"][$gender_field]["data"]);
+						if (!empty($user_genders)) {
+							$registrants[$rid]['gender'] =$gender_codes[ $user_genders[0] ];
+							array_push( $stats_fields, 'gender' );
+						}
+
+					} else {
+						$registrants[$rid]['gender'] ='unknown';
+					}
 
 					$this->data[$data_extra_key] =false; // free memory
                 } // get extra info on registrant 
@@ -886,8 +895,8 @@ class INDICO extends JICT_OBJ {
 					'stype' =>$x['submitted_contrib_type']['name'] ?? false,
 					'ts' =>$pabs['ts'] ?? strtotime( $x['submitted_dt'] ),
 					'ts0' =>strtotime( $x['submitted_dt'] ),
-					'mc'=>substr($x["submitted_for_tracks"][0]["code"],0,3),
-					'track'=> substr($x["submitted_for_tracks"][0]["code"],4,3),
+					'mc'=>substr($x["submitted_for_tracks"][0]["code"] ?? "", 0, 3 ),
+					'track'=> substr($x["submitted_for_tracks"][0]["code"] ?? "", 4, 3 ),
 					'submitter_country'=> $x["submitter"]["affiliation_meta"]["country_name"] ?? false,
 					'submitter_region'=> get_region($x["submitter"]["affiliation_meta"]["country_code"] ?? false)
 					];
@@ -1673,6 +1682,7 @@ class INDICO extends JICT_OBJ {
 
 	//-------------------------------------------------------------------------
 	function process_paper_revisions( &$_paper, $_cache_time =0, $_download_pdf =false ) {
+		global $cws_config;
 
 		$map_status =MAP_STATUS;
 
@@ -1710,7 +1720,18 @@ class INDICO extends JICT_OBJ {
 							$pedit['first_revision'] =$rid;
 						}
 
-						if ($_paper['status'] == 'g' && !empty($revision['files'])) { 
+						$paper_ready_for_authors_check =false;
+						if (empty($_paper['hide'])) {
+							if (is_array($cws_config['page_authors_check']['filter']['value'])) {
+								if (in_array( $_paper[$cws_config['page_authors_check']['filter']['key']], $cws_config['page_authors_check']['filter']['value'] )) $paper_ready_for_authors_check =true;
+
+							} else {
+								if ($_paper[$cws_config['page_authors_check']['filter']['key']] == $cws_config['page_authors_check']['filter']['value']) $paper_ready_for_authors_check =true;
+							}
+						}
+
+						// if ($_paper['status'] == 'g' && !empty($revision['files'])) { 
+						if ($paper_ready_for_authors_check && !empty($revision['files'])) { 
 							foreach ($revision['files'] as $f) {
 								if ($f['filename'] == $_paper['code'] .".pdf") $_paper['pdf_url'] =$f['external_download_url'];
 							}

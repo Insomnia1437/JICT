@@ -2,6 +2,7 @@
 
 /* by Stefano.Deiuri@Elettra.Eu
 
+2026.05.14 - update filter
 2025.06.03 - new workflow, the papers are assigned
 2025.05.30 - show warning for authors instead of ok
 2025.05.29 - show ok authors
@@ -144,7 +145,21 @@ foreach ($Indico->data['data'] as $pcode =>$x) {
     if (!empty($Indico->data['papers'][$pcode])) {
         $p =$Indico->data['papers'][$pcode];
     
-        if ($p[$cfg['filter']['key']] == $cfg['filter']['value'] && empty($p['hide'])) {
+        // if ($p[$cfg['filter']['key']] == $cfg['filter']['value'] && empty($p['hide'])) {
+
+        $paper_ready_for_authors_check =false;
+        if (empty($p['hide'])) {
+            if (is_array($cfg['filter']['value'])) {
+                if (in_array( $p[$cfg['filter']['key']], $cfg['filter']['value'] )) $paper_ready_for_authors_check =true;
+
+            } else {
+                if ($p[$cfg['filter']['key']] == $cfg['filter']['value']) $paper_ready_for_authors_check =true;
+            }
+        }
+
+
+        // if ($p[$cfg['filter']['key']] == $cfg['filter']['value'] && empty($p['hide'])) {
+        if ($paper_ready_for_authors_check) {
             $warning =false;
             $skip =false;
         
