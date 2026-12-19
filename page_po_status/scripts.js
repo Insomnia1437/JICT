@@ -340,12 +340,14 @@ function update_history( obj ) {
 	
 	if (history_chart == false) history_chart =new google.visualization.AreaChart(document.getElementById('history'));
 	
+	var col1W = ($('#col1').innerWidth() || cfg.col1w) - 10;
+	var col1H = ($('#col1').innerHeight() || cfg.pageh) - 10;
 	var history_chart_options ={ 
 		isStacked: true,
 		legend: 'none', 
 		lineWidth: 2,
-		width: 1175,
-		height: cfg.pageh,
+		width: col1W,
+		height: col1H,
 		chartArea: { left: 40, right:0, top: 20, bottom: 60, width: '100%', height: '100%' },
 		colors: history_colors,
 		vAxis: { minValue: 0, maxValue: max_value, gridlines: { count: 10 } },
@@ -440,10 +442,16 @@ function update_edots( obj ) {
 		var i =0;
 		var html ='';
 		
-		var canvas_size =Math.min( cfg.col1w, cfg.pageh );
-	
-		dot_size =Math.floor( canvas_size /Math.sqrt( ndots ));
-		dots_x_row =Math.ceil( canvas_size /dot_size );
+		var col1W = ($('#col1').innerWidth() || cfg.col1w) - 4;
+		var col1H = ($('#col1').innerHeight() || cfg.pageh) - 4;
+		dot_size = Math.max(4, Math.floor(Math.sqrt((col1W * col1H) / Math.max(1, ndots))));
+		var max_cols = Math.max(1, Math.floor(col1W / dot_size));
+		while (Math.ceil(ndots / max_cols) * dot_size > col1H && dot_size > 4) {
+			dot_size --;
+			max_cols = Math.max(1, Math.floor(col1W / dot_size));
+		}
+		// loop below emits (dots_x_row + 1) cells per row (i = 0..dots_x_row)
+		dots_x_row = Math.max(0, max_cols - 1);
 		
 //		console.log( `dot_size =${dot_size}; dots_x_row =${dots_x_row}; ndots =${ndots};` );
 	
@@ -618,7 +626,8 @@ function update_rates_today( obj ) {
 		}
 	}
 	
-	$('#rates_today').html( rates_chart( '', tms[j-1].substr( 0, 10 ), serie, 900 ));
+	var ratesW = Math.max(200, ($('#col1').innerWidth() || 900) - 280);
+	$('#rates_today').html( rates_chart( '', tms[j-1].substr( 0, 10 ), serie, ratesW ));
 	
 	
 	
@@ -651,7 +660,8 @@ function update_rates_today( obj ) {
 	
 	// console.dir( serie );
 
-	$('#rates_days').html( rates_chart( 'rates_days', 'Papers Daily Rates', serie, 900 ));
+	var ratesW = Math.max(200, ($('#col1').innerWidth() || 900) - 300);
+	$('#rates_days').html( rates_chart( 'rates_days', 'Papers Daily Rates', serie, ratesW ));
 	
 	
 	serie =[];
@@ -661,7 +671,7 @@ function update_rates_today( obj ) {
 		serie[ day2 ] =days_rates_qaok[day2] -days_rates_qaok[day1];
 	}
 	
-	$('#rates_days_qaok').html( rates_chart( 'rates_days rates_days_qaok', 'QA Daily Rates', serie, 900 ));
+	$('#rates_days_qaok').html( rates_chart( 'rates_days rates_days_qaok', 'QA Daily Rates', serie, ratesW ));
 }
 
 
