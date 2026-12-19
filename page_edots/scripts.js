@@ -123,7 +123,13 @@ function load_data() {
 				document.title =`${cfg.title} - ${cfg.conf_name}`;
 				$('#title').html( `<b>${cfg.conf_name}</b> ${cfg.title}` );
 
-				if (cfg.qrcode) $('#qrcode').html( `<img src='${cfg.qrcode}' />` );
+				if (cfg.qrcode) {
+					var qrW = (100 / cfg.cols) + '%';
+					var qrH = (100 * cfg.qrcode_cells / cfg.rows) + '%';
+					$('#qrcode')
+						.css({ width: qrW, height: qrH })
+						.html( `<img src='${cfg.qrcode}' />` );
+				}
 			}
 			
 			if (obj.cfg.version != cfg.version) {
