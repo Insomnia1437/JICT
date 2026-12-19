@@ -210,8 +210,8 @@ foreach ($rows as $r) {
 
     $cat_class =empty($r['CAT_publish']) ? false : 'b_y';
     
-    $contribution_url ="https://indico.jacow.org/event/$cfg[indico_event_id]/contributions/$p[id]";
-    $paper_url ="https://indico.jacow.org/event/$cfg[indico_event_id]/contributions/$p[id]/editing/paper";
+    $contribution_url ="$cfg[indico_server_url]/event/$cfg[indico_event_id]/contributions/$p[id]";
+    $paper_url ="$cfg[indico_server_url]/event/$cfg[indico_event_id]/contributions/$p[id]/editing/paper";
 
     $revisions =$is_admin ? sprintf( "<br /><small><a href='./revisions.php?pid=%d' target='_blank'>revisions</a></small>", $p['id'] ) : false;
 

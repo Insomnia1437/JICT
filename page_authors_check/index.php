@@ -252,7 +252,7 @@ foreach ($Indico->data['data'] as $pcode =>$x) {
                 $done_n ++;
             }  
 
-            $common ="<code><a href='https://indico.jacow.org/event/$cfg[indico_event_id]/contributions/$x[id]' target='paper'>$pcode</a></code>
+            $common ="<code><a href='$cfg[indico_server_url]/event/$cfg[indico_event_id]/contributions/$x[id]' target='paper'>$pcode</a></code>
                     <editor>$p[editor]</editor>
                     <div class='title'>$title</div>
                     <authors>$authors</authors>";

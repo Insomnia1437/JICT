@@ -59,7 +59,7 @@ $rows =false;
 $i =0;
 foreach ($Indico->data['abstracts_sub'] as $acode =>$abs) {
     if (empty($abs['withdrawn'])) {
-        $abs_url =sprintf( "https://indico.jacow.org/event/%d/manage/abstracts/%d/", $cfg['indico_event_id'], $acode );
+        $abs_url =sprintf( "%s/event/%d/manage/abstracts/%d/", $cfg['indico_server_url'], $cfg['indico_event_id'], $acode );
 
         $rows[$i] =[
             'Abstract_ID' =>sprintf( "<a href='%s' target='blank'>%s</a>", $abs_url, $acode ),

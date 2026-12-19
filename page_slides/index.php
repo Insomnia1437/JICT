@@ -264,8 +264,8 @@ foreach ($rows as $r) {
     $pcode =$r['Code'];
     $pid =$papers_id[ $pcode ];
 
-    $contribution_url ="https://indico.jacow.org/event/$cfg[indico_event_id]/contributions/$pid";
-    $paper_url ="https://indico.jacow.org/event/$cfg[indico_event_id]/contributions/$pid/editing/slides";
+    $contribution_url ="$cfg[indico_server_url]/event/$cfg[indico_event_id]/contributions/$pid";
+    $paper_url ="$cfg[indico_server_url]/event/$cfg[indico_event_id]/contributions/$pid/editing/slides";
     $ok_url ="$_SERVER[PHP_SELF]?day=$conf_day&ok=$r[Code]";
 
     if (empty($status[$pcode])) {

@@ -148,7 +148,7 @@ for ($imatch=0;$imatch<count($start_matches[1]);$imatch++){
             $entry_data[$icol]=trim(preg_replace("/ data-text=\"(.*)\"/", '\1',$entry_data[$icol]));
             $entry_data[$icol]=trim(str_replace("></td","",$entry_data[$icol]));
         }
-        $entry_name =  "<A HREF='". sprintf("https://indico.jacow.org/event/%s/manage/registration/%s/registrations/%s", $cws_config['global']['indico_event_id'] , $cws_config['indico_stats_importer']['registrants_form_id'],$regid)."/'> $regid </A>". $entry_data[array_search("First Name", $cols_title)]." " .  $entry_data[array_search("Last Name", $cols_title)] ." ("  . $entry_data[array_search("Email Address", $cols_title)].")\n";
+        $entry_name =  "<A HREF='". sprintf("%s/event/%s/manage/registration/%s/registrations/%s", $cws_config['global']['indico_server_url'], $cws_config['global']['indico_event_id'] , $cws_config['indico_stats_importer']['registrants_form_id'],$regid)."/'> $regid </A>". $entry_data[array_search("First Name", $cols_title)]." " .  $entry_data[array_search("Last Name", $cols_title)] ." ("  . $entry_data[array_search("Email Address", $cols_title)].")\n";
         $show_all_answers=False;
         if ($show_all_answers){
             for ($ival=0;$ival<count($entry_data);$ival++){
