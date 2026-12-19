@@ -59,7 +59,7 @@ if (!empty($_GET['action'])) {
                 $show ='paper';
                 $selected_paper =$pcode;
 
-                if ($Indico->data['data'][$pcode]['assigned_to'] == $user['full_name']) break;
+                if (($Indico->data['data'][$pcode]['assigned_to'] ?? null) == $user['full_name']) break;
 
                 $Indico->data['data'][$pcode]['assigned_to'] =$user['full_name'];
                 $Indico->data['data'][$pcode]['assigned_ts'] =time();
@@ -128,6 +128,7 @@ if (!empty($_GET['action'])) {
     }
 }
 
+$mine_n =0;
 $done_n =0;
 $todo_n =0;
 $undone_n =0;

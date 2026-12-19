@@ -71,7 +71,7 @@ foreach ($vars as $var =>$vcfg) {
 }
 
 $last_nums =end($Indico->data['stats']);
-$papers_processed =$last_nums['processed'];
+$papers_processed =$last_nums['processed'] ?? 0;
 
 $posters =false;
 
@@ -230,6 +230,7 @@ if ($tags) $content .="<div class='row p-5'>"
     ."</div>\n";    
 
 
+$debug ='';
 // $debug =empty($_GET['y75_debug']) ? false : sprintf( "<pre>\n%s</pre>", print_r($Indico->data['editors'],true));
 
 $T->set( 'content', $content .$debug );

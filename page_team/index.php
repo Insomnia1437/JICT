@@ -56,6 +56,13 @@ $colors =$cfg['colors'];
 $sliceColors =[ $colors['g'], $colors['r'], $colors['y'], $colors['files'], $colors['a'], $colors['removed'] ];
 
 
+$serie =[
+    'status_indico_1st' =>[
+        'Accepted' =>0,
+        'Needs Confirmation' =>0,
+        'Needs Changes' =>0,
+        ],
+    ];
 $editors =false;
 $editor_content =false;
 $n =1;
@@ -241,6 +248,7 @@ $content ="<div class='row p-5'>"
     ."</div>\n";    
 
 
+$debug ='';
 // $debug =empty($_GET['y75_debug']) ? false : sprintf( "<pre>\n%s</pre>", print_r($Indico->data['editors'],true));
 
 $T->set( 'content', $content .$debug );

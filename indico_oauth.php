@@ -30,7 +30,7 @@ if (empty($_GET['code'])) {
     
 $Indico->oauth( 'token' );
 
-$conf =in_array( $_GET['conf'], [ 'jfic', 'ipac23', 'ipac24' ]) ? '_' .$_GET['conf'] : false;
+$conf =!empty($_GET['conf']) && in_array( $_GET['conf'], [ 'jfic', 'ipac23', 'ipac24' ]) ? '_' .$_GET['conf'] : false;
 
 header( "Location: ".$cws_config['global']['root_url']."/" );
 
